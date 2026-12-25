@@ -870,3 +870,12 @@ h3, .job h3, .case h3, .why-card h3, .edu-card h3, .pillar h3, .step h3, .pack h
 /* Processo: il passo attivo */
 .step .n { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; margin-left: -4px; transition: background .4s; }
 .step.on .n { background: var(--orange); }
+
+
+/* Parole in evidenza: arancioni sul navy; sull'azzurro (contrasto 2:1, illeggibile) navy su evidenziatore arancione */
+strong.hot, .hero-desc strong.hot {
+  font-weight: 700; color: var(--navy); background: var(--orange); padding: .04em .28em; border-radius: 5px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.is-dark strong.hot { color: var(--orange); background: none; padding: 0; }
+.cta-note strong.hot { margin-left: -.35rem; }
