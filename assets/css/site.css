@@ -780,3 +780,50 @@ h3, .job h3, .case h3, .why-card h3, .edu-card h3, .pillar h3, .step h3, .pack h
 @media (max-width: 1080px) {
   .page-hero .deco { display: none; }
 }
+
+
+/* ==========================================================
+   Accento arancione (brand book 2026): indica la cosa da guardare.
+   Un solo elemento per schermata. Mai come colore del testo:
+   sopra l'arancione si scrive sempre in navy.
+   ========================================================== */
+:root { --orange: #E77D3B; }
+::selection { background: var(--orange); color: var(--navy); }
+.is-dark :focus-visible { outline-color: var(--orange); }
+
+/* Hero: pallino sull'orbita esterna, come sulla copertina del brand book */
+.ring.r2::after {
+  content: ''; position: absolute; left: 85.36%; top: 14.64%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: var(--orange);
+}
+
+/* Caso studio: il punto d'arrivo del sistema, i 50.000 € */
+.flow .node.key.accent rect { fill: var(--orange); stroke: var(--orange); }
+.flow .comet.accent { fill: var(--orange); filter: none; }
+
+/* Bottone arancione, testo navy */
+.btn.btn-accent, .is-dark .btn.btn-accent { --bg: var(--orange); --fg: var(--navy); }
+.btn.btn-accent { font-weight: 600; }
+.btn.btn-accent::before { background: var(--navy); }
+.btn.btn-accent:hover { color: var(--sky); }
+.is-dark .btn.btn-accent::before { background: var(--sky); }
+.is-dark .btn.btn-accent:hover { color: var(--navy); }
+.pack.featured .pack-cta { background: var(--orange); border-color: var(--orange); }
+.pack.featured .pack-cta:hover { background: var(--sky); border-color: var(--sky); color: var(--navy); }
+
+/* Citazione: sottolineatura che si disegna quando la parola si accende */
+.quote .qw.mark {
+  background: linear-gradient(var(--orange), var(--orange)) 0 96% / 100% .09em no-repeat;
+  padding-bottom: .04em; transition: opacity .3s, background-size .8s var(--ease) .15s;
+}
+.js .quote .qw.mark { background-size: 0 .09em; }
+.js .quote .qw.mark.on { background-size: 100% .09em; }
+
+/* Percorso: la tappa che stai leggendo */
+.job.on .job-body::before { background: var(--orange); }
+
+/* Certificazioni: il Top 25 SIM Marketing Award */
+.cert .ico.accent { background: var(--orange); border-color: var(--orange); }
+
+/* Pagina freelance: la R finale di "Freelancer" veniva tagliata */
+.page-hero h1 .w { margin-right: -1em; padding-right: 1em; }

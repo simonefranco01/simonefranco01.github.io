@@ -100,7 +100,8 @@
   $$('.quote[data-scrub]').forEach(function (q) {
     var words = q.textContent.trim().split(/\s+/);
     q.setAttribute('aria-label', q.textContent.trim());
-    q.innerHTML = words.map(function (w) { return '<span class="qw" aria-hidden="true">' + w + '</span>'; }).join(' ');
+    var mark = q.getAttribute('data-mark'); /* parola chiave sottolineata in arancione */
+    q.innerHTML = words.map(function (w) { return '<span class="qw' + (w === mark ? ' mark' : '') + '" aria-hidden="true">' + w + '</span>'; }).join(' ');
     var spans = $$('.qw', q);
     function upd() {
       var r = q.getBoundingClientRect();
