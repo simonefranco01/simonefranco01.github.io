@@ -879,3 +879,63 @@ strong.hot, .hero-desc strong.hot {
 }
 .is-dark strong.hot { color: var(--orange); background: none; padding: 0; }
 .cta-note strong.hot { margin-left: -.35rem; }
+
+
+/* ==========================================================
+   Sistema dell'arancione: tre compiti
+   1. azione (bottone principale)  2. posizione (dove sei)  3. risultato (dati, traguardi)
+   ========================================================== */
+
+/* 1. Azione */
+.nav-cta { transition: transform .45s var(--ease), background .4s, border-color .4s, color .3s; }
+.nav-cta.is-accent { --bg: var(--orange); --fg: var(--navy); }
+.nav-cta.is-accent::before { background: var(--navy); }
+.nav-cta.is-accent:hover { color: var(--sky); }
+.pack:not(.featured) .pack-cta:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+.tag:hover { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+
+/* 2. Posizione: inizio sezione, menu, indice laterale, stato */
+.label::before { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
+.nav-links a::after { height: 2px; border-radius: 2px; background: var(--orange); }
+.rail a.active::before { background: var(--orange); }
+.job-date .now { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .5rem; }
+.job-date .now::before, .announce .marquee > div > span:first-child::before {
+  content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--orange);
+}
+.announce .marquee > div > span:first-child::before { margin-right: .6rem; }
+.footer nav a, .contact-side-list a span { transition: color .3s; }
+.footer nav a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.field label::before { content: ''; display: inline-block; width: 0; height: 7px; border-radius: 50%; background: var(--orange); transition: width .3s var(--ease), margin .3s var(--ease); }
+.field:focus-within label::before { width: 7px; margin-right: .45rem; }
+
+/* 3. Risultato: dati e traguardi */
+.pack.featured li::before { background: var(--orange); }
+.lang .track { overflow: visible; }
+.lang .fill { position: relative; transition: width 1.4s var(--ease); }
+.js .lang .fill { transform: none; width: 0; }
+.js .lang.in .fill { transform: none; width: var(--w); }
+.lang .fill::after { content: ''; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--orange); }
+
+/* Parole in evidenza sull'azzurro: tratto di evidenziatore, non più riquadro (sembrava un bottone) */
+strong.hot, .hero-desc strong.hot {
+  background: linear-gradient(transparent 58%, var(--orange) 58% 94%, transparent 94%);
+  padding: 0 .1em; border-radius: 0;
+}
+
+/* Orbita anche nei contatti: chiude la pagina come si apre */
+.cta-wrap { position: relative; overflow: hidden; }
+.cta-wrap > * { position: relative; z-index: 1; }
+.cta-wrap::before, .cta-wrap::after { content: ''; position: absolute; right: -190px; top: -190px; width: 560px; height: 560px; pointer-events: none; }
+.cta-wrap::before { border-radius: 50%; border: 1px solid rgba(193, 220, 255, .34); box-shadow: inset 0 0 0 64px var(--navy), inset 0 0 0 65px var(--sky-line); }
+.cta-wrap::after { background: radial-gradient(circle at 14.64% 85.36%, var(--orange) 14px, transparent 14.6px); animation: swing 16s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-14deg); } to { transform: rotate(22deg); } }
+@media (max-width: 1080px) { .cta-wrap::before, .cta-wrap::after { display: none; } }
+
+/* Fascia finale arancione, in coppia con quella delle 5 parole */
+.cta-marquee { background: var(--orange); border-top-color: var(--orange); }
+.cta-marquee span, .cta-marquee span.o { color: var(--navy); opacity: 1; }
+.cta-marquee span::after { color: var(--navy); opacity: 1; font-weight: 400; }
+
+/* 404: lo zero è il pallino */
+.e404 b { color: var(--navy); -webkit-text-stroke: 0; display: flex; align-items: center; justify-content: center; gap: .08em; }
+.e404 b i { width: .72em; height: .72em; border-radius: 50%; background: var(--orange); }

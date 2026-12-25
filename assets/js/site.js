@@ -82,6 +82,21 @@
     }, { rootMargin: '-35% 0px -45% 0px' });
     $$('.job, .step').forEach(function (el) { jio.observe(el); });
 
+    /* Scrivimi nel menu: diventa arancione solo quando nessun altro bottone arancione è a schermo */
+    var navCta = $('.nav-cta'), seen = [];
+    var accents = $$('.btn-accent, .pack.featured .pack-cta');
+    if (navCta && accents.length) {
+      var aio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var k = seen.indexOf(e.target);
+          if (e.isIntersecting && k < 0) seen.push(e.target);
+          if (!e.isIntersecting && k > -1) seen.splice(k, 1);
+        });
+        navCta.classList.toggle('is-accent', seen.length === 0);
+      }, { rootMargin: '-70px 0px 0px 0px' });
+      accents.forEach(function (el) { aio.observe(el); });
+    }
+
     /* Indice sezioni (rail + nav) */
     var links = $$('.rail a, .nav-links a[href^="#"]');
     var sio = new IntersectionObserver(function (entries) {
