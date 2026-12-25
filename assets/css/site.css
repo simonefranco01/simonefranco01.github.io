@@ -827,3 +827,46 @@ h3, .job h3, .case h3, .why-card h3, .edu-card h3, .pillar h3, .step h3, .pack h
 
 /* Pagina freelance: la R finale di "Freelancer" veniva tagliata */
 .page-hero h1 .w { margin-right: -1em; padding-right: 1em; }
+
+
+/* ── Accento arancione, versione più decisa ────────────── */
+.progress { background: var(--orange); }
+
+/* Orbita: pallino più grande con la sua scia */
+.ring.r2::after { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.ring.r2::before {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: conic-gradient(from 45deg, var(--orange) 0 62deg, transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+
+/* Fascia delle 5 parole: arancione piena, testo navy */
+.band { background: var(--orange); border-color: var(--orange); }
+.band .item.outline { opacity: 1; }
+
+/* Caso studio: anche il dato e l'ultimo collegamento */
+.case-stats .accent b { color: var(--orange); }
+.case-stats .accent { border-top-color: var(--orange); }
+.flow #fd8, .flow #fm9 { stroke: var(--orange); }
+
+/* Percorso: la linea che avanza con lo scroll */
+.timeline .line-fill { width: 3px; margin-left: -1px; background: var(--orange); }
+
+/* Formazione: la laurea magistrale */
+.edu-card.accent { background: var(--orange); border-color: var(--orange); }
+.edu-card.accent p { opacity: 1; }
+
+/* Perché me: sottolineatura */
+.underline { background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% .08em no-repeat; padding-bottom: .06em; }
+.js .reveal .underline { background-size: 0 .08em; transition: background-size .9s var(--ease) .6s; }
+.js .reveal.in .underline { background-size: 100% .08em; }
+
+/* Passaggio del mouse: i riquadri si riempiono di arancione */
+.stat::after, .pillar::after, .channel::after { background: var(--orange); }
+.stat:hover, .pillar:hover, .channel:hover { color: var(--navy); }
+.stat:hover small, .pillar:hover p, .pillar:hover .n, .channel:hover .ch-k { opacity: 1; }
+
+/* Processo: il passo attivo */
+.step .n { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; margin-left: -4px; transition: background .4s; }
+.step.on .n { background: var(--orange); }
