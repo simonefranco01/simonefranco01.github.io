@@ -918,18 +918,18 @@ strong.hot, .hero-desc strong.hot {
 
 /* Parole in evidenza sull'azzurro: tratto di evidenziatore, non più riquadro (sembrava un bottone) */
 strong.hot, .hero-desc strong.hot {
-  background: linear-gradient(transparent 58%, var(--orange) 58% 94%, transparent 94%);
-  padding: 0 .1em; border-radius: 0;
+  background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% .2em no-repeat;
+  padding: 0 .06em .1em; border-radius: 0;
 }
 
 /* Orbita anche nei contatti: chiude la pagina come si apre */
 .cta-wrap { position: relative; overflow: hidden; }
 .cta-wrap > * { position: relative; z-index: 1; }
-.cta-wrap::before, .cta-wrap::after { content: ''; position: absolute; right: -190px; top: -190px; width: 560px; height: 560px; pointer-events: none; }
+.cta-wrap::before, .cta-wrap::after { content: ''; position: absolute; right: -230px; top: -210px; width: 520px; height: 520px; pointer-events: none; }
 .cta-wrap::before { border-radius: 50%; border: 1px solid rgba(193, 220, 255, .34); box-shadow: inset 0 0 0 64px var(--navy), inset 0 0 0 65px var(--sky-line); }
 .cta-wrap::after { background: radial-gradient(circle at 14.64% 85.36%, var(--orange) 14px, transparent 14.6px); animation: swing 16s ease-in-out infinite alternate; }
 @keyframes swing { from { transform: rotate(-14deg); } to { transform: rotate(22deg); } }
-@media (max-width: 1080px) { .cta-wrap::before, .cta-wrap::after { display: none; } }
+@media (max-width: 1240px) { .cta-wrap::before, .cta-wrap::after { display: none; } }
 
 /* Fascia finale arancione, in coppia con quella delle 5 parole */
 .cta-marquee { background: var(--orange); border-top-color: var(--orange); }
