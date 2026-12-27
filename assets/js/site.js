@@ -182,6 +182,69 @@
     }
   }
 
+  /* ── Consenso: Google Analytics si carica solo dopo "Accetta" ── */
+  var GA = 'G-S98Y3K1N54', KEY = 'sf-consenso', MESI6 = 15552000;
+  var scelta = null, box = null, gaAttivo = false, tornaA = null;
+  function leggi() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY));
+      if (v && (v.s === 'si' || v.s === 'no') && Date.now() - v.t < MESI6 * 1000) return v.s;
+    } catch (e) {}
+    return null;
+  }
+  function togliCookie() {
+    document.cookie.split(';').forEach(function (c) {
+      var n = c.split('=')[0].trim();
+      if (!/^_ga(_|$)/.test(n)) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+  function avviaGA() {
+    if (gaAttivo) return;
+    gaAttivo = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA, { cookie_expires: MESI6, cookie_update: false, allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA;
+    document.head.appendChild(s);
+  }
+  function chiudi() {
+    if (box) { box.remove(); box = null; }
+    if (tornaA) { tornaA.focus(); tornaA = null; }
+  }
+  function scegli(v) {
+    scelta = v;
+    try { localStorage.setItem(KEY, JSON.stringify({ s: v, t: Date.now() })); } catch (e) {}
+    chiudi();
+    if (v === 'si') { avviaGA(); return; }
+    window['ga-disable-' + GA] = true;
+    togliCookie();
+    if (gaAttivo) location.reload();
+  }
+  function mostra() {
+    if (box) return;
+    box = document.createElement('section');
+    box.className = 'cookie-box';
+    box.setAttribute('aria-label', 'Preferenze cookie');
+    box.innerHTML = '<button type="button" class="cookie-x" aria-label="' + (scelta ? 'Chiudi senza cambiare' : 'Chiudi e rifiuta') + '">×</button>' +
+      '<p><strong>Posso contare le visite?</strong> Con il tuo consenso uso Google Analytics, che salva cookie statistici. ' + (scelta ? '' : 'Se rifiuti o chiudi con la X non viene caricato. ') + 'Puoi cambiare idea da "Preferenze cookie" in fondo alla pagina. <a href="/privacy.html">Informativa</a></p>' +
+      (scelta ? '<p class="cookie-ora">Scelta attuale: ' + (scelta === 'si' ? 'accettato' : 'rifiutato') + '.</p>' : '') +
+      '<div class="cookie-btns"><button type="button" data-c="no">Rifiuta</button><button type="button" data-c="si">Accetta</button></div>';
+    document.body.insertBefore(box, document.body.firstChild);
+    $('.cookie-x', box).addEventListener('click', function () { if (scelta) chiudi(); else scegli('no'); });
+    $$('[data-c]', box).forEach(function (b) { b.addEventListener('click', function () { scegli(b.getAttribute('data-c')); }); });
+  }
+  scelta = leggi();
+  if (scelta === 'si') avviaGA(); else togliCookie();
+  if (!scelta) mostra();
+  $$('[data-cookie-pref]').forEach(function (b) {
+    b.addEventListener('click', function () { mostra(); tornaA = b; $('[data-c]', box).focus(); });
+  });
+
   /* ── Anno nel footer ── */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();

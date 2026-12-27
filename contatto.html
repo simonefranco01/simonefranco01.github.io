@@ -34,21 +34,9 @@
     "about": { "@id": "https://simonefrancomarketing.it/#person" }
   }
   </script>
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S98Y3K1N54"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-S98Y3K1N54');
-  </script>
   <script>document.documentElement.classList.add('js');</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=20261225d">
-  <script src="assets/js/site.js?v=20261225d" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=20261227b">
+  <script src="assets/js/site.js?v=20261227b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -84,18 +72,18 @@
         </p>
         <div class="contact-side-list intro" style="--d:.35s">
           <a href="mailto:simone.franco2001@gmail.com">simone.franco2001@gmail.com <span aria-hidden="true">→</span></a>
-          <a href="https://www.linkedin.com/in/simone-franco-marketing" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/simone-franco-marketing" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           <a href="freelancer.html#services">Pacchetti freelance <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
       <form id="contactForm" class="form intro" style="--d:.3s" action="https://formspree.io/f/mdaldwpg" method="POST">
         <div class="field full">
-          <label for="f-nome">Nome e cognome</label>
+          <label for="f-nome">Nome e cognome *</label>
           <input id="f-nome" type="text" name="nome" placeholder="Mario Rossi" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="f-email">Email</label>
+          <label for="f-email">Email *</label>
           <input id="f-email" type="email" name="email" placeholder="nome@azienda.it" autocomplete="email" required>
         </div>
         <div class="field">
@@ -103,11 +91,13 @@
           <input id="f-oggetto" type="text" name="oggetto" placeholder="Progetto, collaborazione…" autocomplete="off">
         </div>
         <div class="field full">
-          <label for="f-messaggio">Messaggio</label>
-          <textarea id="f-messaggio" name="messaggio" placeholder="Scrivi qui il tuo messaggio…" required></textarea>
+          <label for="f-messaggio">Messaggio *</label>
+          <textarea id="f-messaggio" name="messaggio" placeholder="Scrivi qui il tuo messaggio…" aria-describedby="f-avviso" required></textarea>
+          <span class="form-note" id="f-avviso">Non inserire documenti, dati sulla salute o altre informazioni riservate.</span>
         </div>
         <!-- Honeypot anti-bot (lascia così) -->
-        <label class="hp" aria-hidden="true">Non compilare questo campo <input name="azienda" tabindex="-1" autocomplete="off" /></label>
+        <label class="hp" aria-hidden="true">Non compilare questo campo <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+        <p class="form-privacy full">I campi con * servono per risponderti. Uso i tuoi dati solo per rispondere alla richiesta e preparare il preventivo. Il modulo è gestito da Formspree, negli Stati Uniti: se preferisci, scrivimi direttamente via email. Leggi l'<a href="privacy.html">informativa privacy</a>.</p>
         <div class="form-actions">
           <button type="submit" class="btn btn-accent magnet">Invia messaggio <span class="arrow">→</span></button>
           <span class="form-note">Risposta entro 24–48h.</span>
@@ -122,9 +112,12 @@
     <nav aria-label="Footer">
       <a href="/">Home</a>
       <a href="freelancer.html">Freelancer</a>
-      <a href="https://www.linkedin.com/in/simone-franco-marketing" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/simone-franco-marketing" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="privacy.html">Informativa privacy</a>
+      <button type="button" class="cookie-pref" data-cookie-pref>Preferenze cookie</button>
     </nav>
     <small>© <span data-year>2026</span> Simone Franco</small>
+    <p class="footer-legal">Titolare del sito: Simone Franco, Torino. Email <a href="mailto:simone.franco2001@gmail.com">simone.franco2001@gmail.com</a></p>
   </footer>
 </body>
 </html>
